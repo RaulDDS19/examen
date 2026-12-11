@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es" class="a11y-mode">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pulso Comercial | Modo Accesibilidad Mejorada</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="accesibilidad" class="a11y-body">
+
+    <!-- Barra Superior con Herramientas de Lectura y Tamaño -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="brand-logo" aria-label="Inicio Pulso Comercial">
+                <span class="pulse-dot"></span>
+                Pulso Comercial
+            </a>
+            
+            <div class="nav-actions">
+                <span id="user-greeting" class="user-badge">Modo Accesible</span>
+                <button type="button" id="btn-stop-speech" class="btn-ghost" aria-label="Detener lectura de voz">
+                    ⏹️ Detener Voz
+                </button>
+                <button type="button" id="btn-help" class="btn-outline">Ayuda Guiada</button>
+                <a href="index.html" class="btn-ghost">Salir</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container-main">
+
+        <!-- Panel de Control de Accesibilidad (Autonomía total) -->
+        <section class="a11y-toolbar" aria-label="Controles de lectura y visualización">
+            <div class="a11y-toolbar-info">
+                <h2>Herramientas de Lectura y Visión</h2>
+                <p>Ajusta el tamaño del texto o haz clic en "Escuchar" en cualquier bloque.</p>
+            </div>
+            <div class="a11y-controls">
+                <button type="button" id="btn-font-decrease" class="btn-secondary" aria-label="Reducir tamaño de letra">A- Reducir</button>
+                <button type="button" id="btn-font-reset" class="btn-secondary" aria-label="Restablecer tamaño de letra">A Normal</button>
+                <button type="button" id="btn-font-increase" class="btn-secondary" aria-label="Aumentar tamaño de letra">A+ Ampliar</button>
+                <button type="button" id="btn-read-intro" class="btn-primary" aria-label="Leer instrucciones de la página">
+                    🔊 Escuchar Bienvenida
+                </button>
+            </div>
+        </section>
+
+        <div id="system-status" class="status-banner hidden" role="alert" aria-live="polite"></div>
+
+        <!-- Buscador Simplificado con Lectura -->
+        <section id="seccion-busqueda" class="section-block a11y-card-block">
+            <div class="section-header flex-between">
+                <div>
+                    <h1>1. Buscar un Servicio</h1>
+                    <p class="subtitle">Escribe lo que necesitas o selecciona una categoría.</p>
+                </div>
+                <button type="button" class="btn-speak" data-speak-target="seccion-busqueda" aria-label="Leer sección de búsqueda">
+                    🔊 Leer sección
+                </button>
+            </div>
+
+            <div class="filter-bar a11y-filter-bar">
+                <div class="filter-group search-box">
+                    <label for="filter-search" class="form-label">Buscar por palabra clave</label>
+                    <input type="text" id="filter-search" placeholder="Ejemplo: gasfitería, limpieza, asesoría...">
+                </div>
+
+                <div class="filter-group">
+                    <label for="filter-category" class="form-label">Categoría del servicio</label>
+                    <select id="filter-category">
+                        <option value="todas">Mostrar todas las categorías</option>
+                        <option value="Hogar y Mantenimiento">Hogar y Mantenimiento</option>
+                        <option value="Tecnología y Diseño">Tecnología y Diseño</option>
+                        <option value="Asesoría y Negocios">Asesoría y Negocios</option>
+                        <option value="Bienestar y Salud">Bienestar y Salud</option>
+                    </select>
+                </div>
+
+                <div class="filter-actions">
+                    <button type="button" id="btn-reset-filters" class="btn-secondary">Limpiar Filtros</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Catálogo Accesible con Botón de Audio en cada Tarjeta -->
+        <section id="seccion-resultados" class="section-block">
+            <div class="section-header flex-between">
+                <div>
+                    <h2>2. Servicios Disponibles</h2>
+                    <p id="results-counter" class="results-info">Cargando servicios...</p>
+                </div>
+                <button type="button" id="btn-read-results" class="btn-speak" aria-label="Leer resumen de resultados">
+                    🔊 Leer resumen
+                </button>
+            </div>
+
+            <div id="services-grid" class="services-grid a11y-grid"></div>
+        </section>
+
+        <!-- Mis Solicitudes -->
+        <section id="mis-solicitudes" class="section-block a11y-card-block">
+            <div class="section-header flex-between">
+                <div>
+                    <h2>3. Tus Servicios Agendados</h2>
+                    <p class="subtitle">Revisa aquí las citas que has confirmado.</p>
+                </div>
+                <button type="button" class="btn-speak" data-speak-target="mis-solicitudes" aria-label="Leer tus servicios agendados">
+                    🔊 Leer mis citas
+                </button>
+            </div>
+            <div id="user-bookings-list" class="bookings-list"></div>
+        </section>
+
+    </main>
+
+    <!-- Modal para Confirmar Servicio -->
+    <div id="booking-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="booking-modal-title">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="booking-modal-title">Confirmar Solicitud</h2>
+                <button type="button" class="close-icon btn-close-booking" aria-label="Cerrar ventana">&times;</button>
+            </div>
+            <form id="booking-form">
+                <div class="modal-body">
+                    <p id="modal-service-info" class="modal-highlight"></p>
+                    <input type="hidden" id="booking-service-id">
+
+                    <div class="form-group">
+                        <label for="booking-date" class="form-label">Elige la fecha</label>
+                        <input type="date" id="booking-date" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="booking-time" class="form-label">Elige el horario</label>
+                        <select id="booking-time" required>
+                            <option value="09:00 AM">09:00 AM - Mañana</option>
+                            <option value="11:30 AM">11:30 AM - Mediodía</option>
+                            <option value="03:00 PM">03:00 PM - Tarde</option>
+                            <option value="05:30 PM">05:30 PM - Final de jornada</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="booking-notes" class="form-label">Nota adicional (opcional)</label>
+                        <input type="text" id="booking-notes" placeholder="Escribe alguna indicación si deseas">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary btn-close-booking">Cancelar</button>
+                    <button type="submit" class="btn-primary">Confirmar Servicio</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal de Ayuda -->
+    <div id="help-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title">Ayuda de Accesibilidad</h2>
+                <button type="button" class="close-icon btn-close-modal" aria-label="Cerrar">&times;</button>
+            </div>
+            <div class="modal-body">
+                <ul>
+                    <li><strong>Lectura por voz:</strong> Presiona cualquier botón con el ícono 🔊 para escuchar el contenido de esa tarjeta o sección.</li>
+                    <li><strong>Tamaño de texto:</strong> Usa los botones A+, A Normal o A- en la barra superior para ajustar la lectura.</li>
+                    <li><strong>Detener audio:</strong> Usa "⏹️ Detener Voz" arriba si deseas pausar la narración.</li>
+                </ul>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-primary btn-close-modal">Entendido</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

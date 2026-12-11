@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pulso Comercial | Panel de Operador PYME</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="operador">
+
+    <!-- Navegación Consistente -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="brand-logo" aria-label="Volver al inicio de Pulso Comercial">
+                <span class="pulse-dot"></span>
+                Pulso Comercial
+            </a>
+
+            <nav class="nav-links" aria-label="Navegación de operador">
+                <a href="#panel-control" class="nav-link active">Panel de Servicios</a>
+                <a href="#tabla-agenda" class="nav-link">Agenda de Clientes</a>
+            </nav>
+            
+            <div class="nav-actions">
+                <span id="user-greeting" class="user-badge">Operador</span>
+                <button type="button" id="btn-contrast" class="btn-ghost" title="Alternar tamaño de texto">A+ / A-</button>
+                <button type="button" id="btn-help" class="btn-outline">Ayuda</button>
+                <a href="index.html" class="btn-ghost">Salir</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container-main">
+        
+        <div id="system-status" class="status-banner hidden" role="alert" aria-live="polite"></div>
+
+        <!-- KPIs / Resumen del Negocio -->
+        <section class="kpi-grid" aria-label="Resumen operativo">
+            <div class="kpi-card">
+                <span class="kpi-label">Servicios Ofertables</span>
+                <strong id="kpi-total-services" class="kpi-value">0</strong>
+            </div>
+            <div class="kpi-card">
+                <span class="kpi-label">Servicios Activos</span>
+                <strong id="kpi-active-services" class="kpi-value">0</strong>
+            </div>
+            <div class="kpi-card">
+                <span class="kpi-label">Citas Agendadas</span>
+                <strong id="kpi-total-bookings" class="kpi-value">0</strong>
+            </div>
+        </section>
+
+        <!-- 1. PANEL DE CONTROL DE SERVICIOS (Dejar al usuario mandar) -->
+        <section id="panel-control" class="section-block">
+            <div class="section-header flex-between">
+                <div>
+                    <h1>Panel de Control de Servicios</h1>
+                    <p class="subtitle">Activa, pausa o publica nuevos servicios visibles para los clientes.</p>
+                </div>
+                <button type="button" id="btn-toggle-new-service" class="btn-primary">+ Publicar Servicio</button>
+            </div>
+
+            <!-- Formulario colapsable para crear servicio -->
+            <form id="new-service-form" class="inline-form-card hidden">
+                <h3>Nuevo servicio para el catálogo</h3>
+                <div class="form-row-three">
+                    <div class="form-group">
+                        <label for="srv-title" class="form-label">Nombre del servicio</label>
+                        <input type="text" id="srv-title" placeholder="Ej. Mantenimiento Eléctrico" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="srv-company" class="form-label">Nombre de tu empresa</label>
+                        <input type="text" id="srv-company" placeholder="Ej. ElectroAndes PYME" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="srv-category" class="form-label">Categoría</label>
+                        <select id="srv-category">
+                            <option value="Hogar y Mantenimiento">Hogar y Mantenimiento</option>
+                            <option value="Tecnología y Diseño">Tecnología y Diseño</option>
+                            <option value="Asesoría y Negocios">Asesoría y Negocios</option>
+                            <option value="Bienestar y Salud">Bienestar y Salud</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row-three">
+                    <div class="form-group">
+                        <label for="srv-price" class="form-label">Tarifa referencial (S/)</label>
+                        <input type="number" id="srv-price" min="10" placeholder="Ej. 85" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="srv-urgency" class="form-label">Modalidad</label>
+                        <select id="srv-urgency">
+                            <option value="Inmediata">Atención Inmediata</option>
+                            <option value="Programada">Cita Programada</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="srv-desc" class="form-label">Descripción breve</label>
+                        <input type="text" id="srv-desc" placeholder="Incluye diagnóstico y materiales básicos" required>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" id="btn-cancel-service" class="btn-secondary">Cancelar</button>
+                    <button type="submit" class="btn-primary">Guardar en catálogo</button>
+                </div>
+            </form>
+
+            <!-- Lista de control de servicios del operador -->
+            <div id="operator-services-list" class="operator-grid"></div>
+        </section>
+
+        <!-- 2. TABLA DE SERVICIOS AGENDADOS -->
+        <section id="tabla-agenda" class="section-block">
+            <div class="section-header flex-between">
+                <div>
+                    <h2>Agenda de Servicios Solicitados</h2>
+                    <p class="subtitle">Gestiona el estado de las reservas realizadas por los clientes.</p>
+                </div>
+                <div class="filter-inline">
+                    <label for="filter-booking-status" class="form-label">Filtrar estado:</label>
+                    <select id="filter-booking-status">
+                        <option value="todos">Todos los estados</option>
+                        <option value="Pendiente">Pendiente</option>
+                        <option value="Confirmado">Confirmado</option>
+                        <option value="Completado">Completado</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Cliente</th>
+                            <th>Servicio Solicitado</th>
+                            <th>Empresa</th>
+                            <th>Fecha y Hora</th>
+                            <th>Notas</th>
+                            <th>Estado</th>
+                            <th>Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bookings-table-body">
+                        <!-- Filas generadas dinámicamente -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Modal de Ayuda -->
+    <div id="help-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title">Guía del Operador PYME</h2>
+                <button type="button" class="close-icon btn-close-modal" aria-label="Cerrar">&times;</button>
+            </div>
+            <div class="modal-body">
+                <ul>
+                    <li><strong>Control de disponibilidad:</strong> Usa el botón Pausar/Activar en cada servicio para ocultarlo o mostrarlo al instante a los clientes.</li>
+                    <li><strong>Nuevos servicios:</strong> Publica servicios con "+ Publicar Servicio"; aparecerán inmediatamente en la vista del cliente.</li>
+                    <li><strong>Tabla de agenda:</strong> Actualiza cada cita de "Pendiente" a "Confirmado" o "Completado".</li>
+                </ul>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-primary btn-close-modal">Entendido</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

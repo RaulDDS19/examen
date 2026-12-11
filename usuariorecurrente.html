@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pulso Comercial | Catálogo de Servicios</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="recurrente">
+
+    <!-- Navegación Consistente -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="brand-logo" aria-label="Volver al inicio de Pulso Comercial">
+                <span class="pulse-dot"></span>
+                Pulso Comercial
+            </a>
+
+            <nav class="nav-links" aria-label="Navegación principal">
+                <a href="#catalogo" class="nav-link active">Explorar Servicios</a>
+                <a href="#mis-solicitudes" class="nav-link">Mis Solicitudes (<span id="booking-count">0</span>)</a>
+            </nav>
+            
+            <div class="nav-actions">
+                <span id="user-greeting" class="user-badge">Hola, Usuario</span>
+                <button type="button" id="btn-contrast" class="btn-ghost" title="Alternar tamaño de texto">A+ / A-</button>
+                <button type="button" id="btn-help" class="btn-outline">Ayuda</button>
+                <a href="index.html" class="btn-ghost" title="Cambiar de perfil">Salir</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container-main">
+        
+        <!-- Retroalimentación del sistema -->
+        <div id="system-status" class="status-banner hidden" role="alert" aria-live="polite"></div>
+
+        <!-- Encabezado y Barra de Filtros según necesidades -->
+        <section id="catalogo" class="section-block">
+            <div class="section-header">
+                <div>
+                    <h1>Servicios de PYMEs locales</h1>
+                    <p class="subtitle">Filtra según tu necesidad y elige el servicio que mejor se adapte a ti.</p>
+                </div>
+            </div>
+
+            <div class="filter-bar" role="search" aria-label="Filtrar servicios">
+                <div class="filter-group search-box">
+                    <label for="filter-search" class="form-label">¿Qué necesitas hoy?</label>
+                    <input type="text" id="filter-search" placeholder="Ej. Gasfitería, contabilidad, diseño, limpieza...">
+                </div>
+
+                <div class="filter-group">
+                    <label for="filter-category" class="form-label">Categoría</label>
+                    <select id="filter-category">
+                        <option value="todas">Todas las categorías</option>
+                        <option value="Hogar y Mantenimiento">Hogar y Mantenimiento</option>
+                        <option value="Tecnología y Diseño">Tecnología y Diseño</option>
+                        <option value="Asesoría y Negocios">Asesoría y Negocios</option>
+                        <option value="Bienestar y Salud">Bienestar y Salud</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="filter-urgency" class="form-label">Disponibilidad</label>
+                    <select id="filter-urgency">
+                        <option value="todas">Cualquier horario</option>
+                        <option value="Inmediata">Atención Inmediata</option>
+                        <option value="Programada">Cita Programada</option>
+                    </select>
+                </div>
+
+                <div class="filter-actions">
+                    <button type="button" id="btn-reset-filters" class="btn-secondary">Restablecer</button>
+                </div>
+            </div>
+
+            <p id="results-counter" class="results-info">Mostrando servicios disponibles...</p>
+
+            <!-- Cuadrícula dinámica de servicios -->
+            <div id="services-grid" class="services-grid"></div>
+        </section>
+
+        <!-- Sección de autonomía: historial de servicios solicitados -->
+        <section id="mis-solicitudes" class="section-block">
+            <div class="section-header">
+                <h2>Tus servicios agendados</h2>
+                <p class="subtitle">Puedes revisar o cancelar tus solicitudes activas en cualquier momento.</p>
+            </div>
+            <div id="user-bookings-list" class="bookings-list"></div>
+        </section>
+
+    </main>
+
+    <!-- Modal para Confirmar / Agendar Servicio -->
+    <div id="booking-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="booking-modal-title">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="booking-modal-title">Solicitar Servicio</h2>
+                <button type="button" class="close-icon btn-close-booking" aria-label="Cerrar">&times;</button>
+            </div>
+            <form id="booking-form">
+                <div class="modal-body">
+                    <p id="modal-service-info" class="modal-highlight"></p>
+                    <input type="hidden" id="booking-service-id">
+
+                    <div class="form-group">
+                        <label for="booking-date" class="form-label">Fecha deseada</label>
+                        <input type="date" id="booking-date" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="booking-time" class="form-label">Horario preferido</label>
+                        <select id="booking-time" required>
+                            <option value="09:00 AM">09:00 AM - Mañana</option>
+                            <option value="11:30 AM">11:30 AM - Mediodía</option>
+                            <option value="03:00 PM">03:00 PM - Tarde</option>
+                            <option value="05:30 PM">05:30 PM - Final de jornada</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="booking-notes" class="form-label">Detalle de tu necesidad (opcional)</label>
+                        <input type="text" id="booking-notes" placeholder="Ej. Revisión urgente en oficina o domicilio">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary btn-close-booking">Cancelar</button>
+                    <button type="submit" class="btn-primary">Confirmar solicitud</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal de Ayuda -->
+    <div id="help-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title">Ayuda - Usuario Recurrente</h2>
+                <button type="button" class="close-icon btn-close-modal" aria-label="Cerrar">&times;</button>
+            </div>
+            <div class="modal-body">
+                <ul>
+                    <li><strong>Filtrar:</strong> Escribe palabras clave o elige categoría y disponibilidad para acotar resultados.</li>
+                    <li><strong>Solicitar:</strong> Haz clic en "Elegir servicio" en cualquier tarjeta para fijar fecha y hora.</li>
+                    <li><strong>Control:</strong> En la sección inferior puedes cancelar reservas si cambias de opinión.</li>
+                </ul>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-primary btn-close-modal">Entendido</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

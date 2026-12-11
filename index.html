@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pulso Comercial | Acceso a la Plataforma</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="login">
+
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="brand-logo" aria-label="Inicio Pulso Comercial">
+                <span class="pulse-dot"></span>
+                Pulso Comercial
+            </a>
+            
+            <div class="nav-actions">
+                <button type="button" id="btn-contrast" class="btn-ghost" title="Alternar tamaño de texto">
+                    A+ / A-
+                </button>
+                <button type="button" id="btn-help" class="btn-outline">
+                    ¿Necesitas ayuda?
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-wrapper">
+        <section class="login-card" aria-labelledby="login-title">
+            
+            <div class="card-header">
+                <h1 id="login-title">Bienvenido a tu red comercial</h1>
+                <p class="subtitle">Conecta con servicios locales o gestiona tu negocio de forma ágil.</p>
+            </div>
+
+            <div id="system-status" class="status-banner hidden" role="alert" aria-live="polite"></div>
+
+            <form id="login-form" novalidate>
+                
+                <fieldset class="role-selector">
+                    <legend class="form-label">1. Elige cómo deseas ingresar hoy</legend>
+                    <div class="role-grid">
+                        
+                        <label class="role-option">
+                            <input type="radio" name="userType" value="recurrente" checked>
+                            <div class="role-card">
+                                <span class="role-icon" aria-hidden="true">🛍️</span>
+                                <span class="role-title">Usuario Recurrente</span>
+                                <span class="role-desc">Buscar y contratar servicios</span>
+                            </div>
+                        </label>
+
+                        <label class="role-option">
+                            <input type="radio" name="userType" value="operador">
+                            <div class="role-card">
+                                <span class="role-icon" aria-hidden="true">🏪</span>
+                                <span class="role-title">Operador Empresa</span>
+                                <span class="role-desc">Administrar mi PYME</span>
+                            </div>
+                        </label>
+
+                        <label class="role-option">
+                            <input type="radio" name="userType" value="accesibilidad">
+                            <div class="role-card">
+                                <span class="role-icon" aria-hidden="true">👁️‍🗨️</span>
+                                <span class="role-title">Accesibilidad Mejorada</span>
+                                <span class="role-desc">Interfaz ampliada y lectura por voz</span>
+                            </div>
+                        </label>
+
+                    </div>
+                </fieldset>
+
+                <div class="form-group">
+                    <label for="nombre" class="form-label">Nombre completo</label>
+                    <input type="text" id="nombre" name="nombre" placeholder="Ej. Valeria Mendoza" required autocomplete="name">
+                    <span class="error-msg" id="error-nombre"></span>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="edad" class="form-label">Edad</label>
+                        <input type="number" id="edad" name="edad" placeholder="Ej. 28" min="18" max="120" required>
+                        <span class="error-msg" id="error-edad"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="correo" class="form-label">Correo electrónico</label>
+                        <input type="email" id="correo" name="correo" placeholder="nombre@ejemplo.com" required autocomplete="email">
+                        <span class="error-msg" id="error-correo"></span>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" id="btn-clear" class="btn-secondary">Limpiar datos</button>
+                    <button type="submit" id="btn-submit" class="btn-primary">
+                        Ingresar a la plataforma
+                    </button>
+                </div>
+
+            </form>
+        </section>
+    </main>
+
+    <!-- Modal de Ayuda -->
+    <div id="help-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title">Guía rápida de acceso</h2>
+                <button type="button" class="close-icon btn-close-modal" aria-label="Cerrar ventana">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p><strong>¿Qué perfil debo elegir?</strong></p>
+                <ul>
+                    <li><strong>Usuario Recurrente:</strong> Explora catálogos de PYMEs locales, filtra por necesidad y agenda servicios.</li>
+                    <li><strong>Operador Empresa:</strong> Controla tus servicios activos y gestiona la agenda de solicitudes recibidas.</li>
+                    <li><strong>Accesibilidad Mejorada:</strong> Tipografía ampliada, alto contraste y lectura en voz alta de cada sección.</li>
+                </ul>
+                <p class="modal-note">Nota: Debes ser mayor de 18 años para operar dentro de Pulso Comercial.</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-primary btn-close-modal">Entendido</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
